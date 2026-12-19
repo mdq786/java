@@ -3,7 +3,8 @@ class Solution {
         String temp = "";
         for(String word:words){
             temp +=word;
-            if(temp.equals(s)){ //(temp == s) nhi hoga. in java.
+            // equals() comapre actual value.
+            if(temp.equals(s)){ //(temp == s)copmare refernece nhi hoga
                 return true;
             }
         }
