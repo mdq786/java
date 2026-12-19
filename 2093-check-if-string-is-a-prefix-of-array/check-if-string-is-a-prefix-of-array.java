@@ -1,10 +1,16 @@
-class Solution {
+class Solution { // second method without using extra space.
     public boolean isPrefixString(String s, String[] words) {
-        String temp = "";
+        int i =0;
+        int n = s.length();
         for(String word:words){
-            temp +=word;
-            // equals() comapre actual value.
-            if(temp.equals(s)){ //(temp == s)copmare refernece nhi hoga
+            for(char ch :word.toCharArray()){
+                if(i<n && ch == s.charAt(i)){
+                    i++;
+                }else{
+                    return false;
+                }
+            }
+            if(i == n){
                 return true;
             }
         }
