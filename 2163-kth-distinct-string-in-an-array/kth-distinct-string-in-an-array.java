@@ -1,18 +1,23 @@
+
 class Solution {
     public String kthDistinct(String[] arr, int k) {
-        HashMap<String,Integer> map = new HashMap<>();
-        for(String str:arr){
-            if(map.containsKey(str)){
-                int freq = map.get(str);
-                map.put(str,freq+1);
+
+        HashSet<String> set = new HashSet<>();
+        HashSet<String> duplicate = new HashSet<>();
+        for (String str : arr) {
+            if (set.contains(str)) {
+                duplicate.add(str);
+            } else {
+                set.add(str);
             }
-            else map.put(str,1);
         }
-        for(String strr:arr){
-            if(map.get(strr) == 1){
+        for (String str : arr) {
+            if (!duplicate.contains(str)) {
                 k--;
+                if (k == 0) {
+                    return str;
+                }
             }
-            if(k == 0) return strr;
         }
         return "";
     }
